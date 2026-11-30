@@ -35,6 +35,7 @@ python -m pip install -r requirements-stage4.txt
 Set these values in a private environment file or service manager:
 
 - `NIGHTFALL_BIND_HOST` — Ubuntu host-only IP (the app defaults to `127.0.0.1`).
+- `NIGHTFALL_STAGE5_URL` — browser-accessible Stage 5 log URL, normally `http://<Ubuntu-host-only-IP>:8005/access.log`. Use the actual Ubuntu host-only IP; do not use `127.0.0.1` when the player opens the link from Kali.
 - `CHIMERA_ADMIN_PASSWORD` — a lab-only value.
 - `NIGHTFALL_STAGE4_FLAG` — a locally generated stage flag.
 
@@ -47,7 +48,7 @@ The files in `deployment/systemd/` are sanitized templates. Before installing th
 - Create a dedicated unprivileged service account (the templates use `ctfuser`).
 - Place the project under `/opt/operation-nightfall` or edit the paths.
 - Create `/etc/operation-nightfall/network.env` with `NIGHTFALL_BIND_HOST=<Ubuntu host-only IP>`.
-- Create `/etc/operation-nightfall/stage4.env` with the Stage 4 flag and lab-only administrator password.
+- Create `/etc/operation-nightfall/stage4.env` with the Stage 4 flag, lab-only administrator password, and `NIGHTFALL_STAGE5_URL=http://<Ubuntu-host-only-IP>:8005/access.log` (replace the placeholder with the real host-only IP).
 - Generate Stage 1 and Stage 5 artifacts into the `build-private/` directories referenced by the templates.
 - Set ownership and read permissions so the service account can read only the required files and write only where needed.
 

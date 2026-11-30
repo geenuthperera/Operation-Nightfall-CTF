@@ -1,16 +1,21 @@
 from __future__ import annotations
 
+import html
 import os
 import sqlite3
 from pathlib import Path
 
-from flask import Flask, render_template_string, request, send_file
+from flask import Flask, render_template_string, request
 
 app = Flask(__name__)
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE_PATH = Path(os.environ.get("NIGHTFALL_STAGE4_DB", BASE_DIR / "chimera.db"))
 BIND_HOST = os.environ.get("NIGHTFALL_BIND_HOST", "127.0.0.1")
 PORT = int(os.environ.get("NIGHTFALL_STAGE4_PORT", "8004"))
+STAGE5_LOG_URL = os.environ.get(
+    "NIGHTFALL_STAGE5_URL",
+    f"http://{BIND_HOST}:8005/access.log",
+)
 ADMIN_PASSWORD = os.environ.get("CHIMERA_ADMIN_PASSWORD")
 STAGE4_FLAG = os.environ.get("NIGHTFALL_STAGE4_FLAG")
 
@@ -103,12 +108,16 @@ DASH_TEMPLATE = STYLE + """
   <div class="card">
     <p><b style="color:#e6edf3;">NIGHTFALL status:</b> <span class="ok">ARMED</span></p>
     <div class="flag">Flag: __STAGE4_FLAG__</div>
-    <p>Captured server logs: <a href="/access.log">↓ download access.log</a></p>
+    <p>Captured server logs: <a href="__STAGE5_LOG_URL__">↓ download access.log</a></p>
   </div>
 </div>
 """
 
-DASH = DASH_TEMPLATE.replace("__STAGE4_FLAG__", STAGE4_FLAG or "FLAG_NOT_CONFIGURED")
+DASH = (
+    DASH_TEMPLATE
+    .replace("__STAGE4_FLAG__", STAGE4_FLAG or "FLAG_NOT_CONFIGURED")
+    .replace("__STAGE5_LOG_URL__", html.escape(STAGE5_LOG_URL, quote=True))
+)
 
 @app.route("/")
 def home():
@@ -138,14 +147,6 @@ def panel():
             return DASH
         msg = "Authentication failed. Invalid operator credentials."
     return render_template_string(PANEL, msg=msg)
-
-
-@app.route("/access.log")
-def access_log():
-    log_path = BASE_DIR / "access.log"
-    if not log_path.is_file():
-        return "Challenge log artifact is not configured.", 404
-    return send_file(log_path, mimetype="text/plain", as_attachment=True)
 
 
 if __name__ == "__main__":

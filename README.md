@@ -117,7 +117,7 @@ This sanitized portfolio copy deliberately does **not** contain all private CTF 
 2. Configure a VirtualBox host-only network and identify the Ubuntu host-only IP.
 3. Deploy CTFd from its official upstream project: <https://github.com/CTFd/CTFd>. Do not copy the original project database or `.data` directory into this repository.
 4. Install the Stage 4 dependency with `python3 -m pip install -r requirements-stage4.txt` in a virtual environment.
-5. Copy `.env.example` to `.env` and replace every placeholder locally. Keep `.env` private.
+5. Copy `.env.example` to `.env`, replace the placeholders with local lab values, and load the variables into the shell before running the Stage 4 application. Keep `.env` private.
 6. Generate private stage artifacts with the scripts under `scripts/` and supply team-created image/PCAP assets locally.
 7. Follow the systemd and Stage 6 examples under `deployment/`.
 8. From Kali, run `./scripts/nightfall-validation.sh <UBUNTU_HOST_ONLY_IP>`.
@@ -134,4 +134,6 @@ CTFd, Docker, Flask, Ubuntu, Kali Linux, and the security tools used by the proj
 
 ## License
 
-No license is included yet. This is a group project, so the contributors should agree on the license before the source is publicly reusable. Add a license only after that agreement is confirmed.
+This project is released under the MIT License. See [`LICENSE`](LICENSE).
+
+The MIT License applies to the original project materials included in this repository. CTFd and other third-party components remain subject to their respective licenses.

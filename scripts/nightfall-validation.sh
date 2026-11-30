@@ -47,11 +47,37 @@ check_port() {
   fi
 }
 
+check_stage4_stage5_link() {
+  local response link code
+  # Use the intentionally vulnerable challenge's SQL injection path to reach
+  # the dashboard, then verify the actual Stage 5 URL presented to the player.
+  response="$(curl --noproxy '*' -sS --max-time 5 -X POST \
+    --data-urlencode "username=' OR '1'='1' -- " \
+    --data-urlencode "password=validation" \
+    "http://$TARGET:8004/panel" 2>/dev/null || true)"
+  link="$(printf '%s" "$response" | grep -oE 'href="https?://[^"]+"' | head -n 1 | cut -d '"' -f 2)"
+  if [[ -z "$link" ]]; then
+    echo "[FAIL] Stage 4 → Stage 5 link - Dashboard did not expose an absolute HTTP(S) link"
+    FAIL=$((FAIL + 1))
+    return
+  fi
+
+  code="$(curl --noproxy '*' -L -s --max-time 5 -o /dev/null -w '%{http_code}' "$link" || true)"
+  if [[ "$code" == "200" ]]; then
+    echo "[PASS] Stage 4 → Stage 5 link - HTTP $code ($link)"
+    PASS=$((PASS + 1))
+  else
+    echo "[FAIL] Stage 4 → Stage 5 link - HTTP ${code:-000} ($link)"
+    FAIL=$((FAIL + 1))
+  fi
+}
+
 echo "--- Service Availability ---"
 check_http "CTFd Platform" "http://$TARGET:8000/challenges"
 check_http "Stage 1 - OSINT" "http://$TARGET:8001/"
 check_http "Stage 4 - Web" "http://$TARGET:8004/"
 check_http "Stage 5 - Forensics" "http://$TARGET:8005/access.log"
+check_stage4_stage5_link
 check_port "Stage 6 - SSH" 2222
 
 echo

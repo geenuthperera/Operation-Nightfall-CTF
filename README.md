@@ -21,7 +21,7 @@ Operation Nightfall is a university group project built as a chained CTF Play Bo
 |---|---|---|---:|---:|
 | S1 | The Careless Operative | OSINT / reconnaissance | Easy | 50 |
 | S2 | Hidden in the Portrait | Steganography | Easy+ | 75 |
-| S3 | The Intercepted Transmission | Cryptography / encoding | Moderate | 100 |
+| S3 | The Intercepted Transmission | Layered encoding / scripting | Moderate | 100 |
 | S4 | Breach the Control Panel | Web security / SQL injection | Moderate | 125 |
 | S5 | Trace the Operation | Digital forensics / network analysis | Moderate–Hard | 150 |
 | S6 | Shutdown NIGHTFALL | Linux privilege escalation / reversing | Hard capstone | 200 |
@@ -56,7 +56,7 @@ See [`docs/architecture.md`](docs/architecture.md) for the service map and [`doc
 | Web challenge | Python, Flask, SQLite |
 | Challenge services | Python HTTP server, OpenSSH, systemd |
 | OSINT / steganography | Browser source inspection, `exiftool`, `steghide` |
-| Encoding / cryptography | Base64, ROT13, Python |
+| Encoding / scripting | Base64, ROT13, Python |
 | Web testing | Browser developer tools, Burp Suite / command-line inspection |
 | Forensics | `grep`, `awk`, Wireshark, `tshark` |
 | Linux challenge | `ssh`, `sudo`, `find`, GCC, SUID analysis |
@@ -117,7 +117,14 @@ This sanitized portfolio copy deliberately does **not** contain all private CTF 
 2. Configure a VirtualBox host-only network and identify the Ubuntu host-only IP.
 3. Deploy CTFd from its official upstream project: <https://github.com/CTFd/CTFd>. Do not copy the original project database or `.data` directory into this repository.
 4. Install the Stage 4 dependency with `python3 -m pip install -r requirements-stage4.txt` in a virtual environment.
-5. Copy `.env.example` to `.env`, replace the placeholders with local lab values, and load the variables into the shell before running the Stage 4 application. Keep `.env` private.
+5. Copy `.env.example` to `.env` and replace the placeholders. Set `NIGHTFALL_BIND_HOST` to the Ubuntu host-only IP for VM access, and set `NIGHTFALL_STAGE5_URL` to `http://YOUR_UBUNTU_HOST_ONLY_IP:8005/access.log` so the player's browser can reach the Stage 5 artifact service. Keep `.env` private.
+   Load the variables and start Stage 4 from the repository root:
+   ```bash
+   set -a
+   . ./.env
+   set +a
+   python challenges/stage4-web/app.py
+   ```
 6. Generate private stage artifacts with the scripts under `scripts/` and supply team-created image/PCAP assets locally.
 7. Follow the systemd and Stage 6 examples under `deployment/`.
 8. From Kali, run `bash ./scripts/nightfall-validation.sh YOUR_UBUNTU_HOST_ONLY_IP`.

@@ -2,7 +2,7 @@
 
 ## Archived integration validation
 
-The supplied Kali validation script checks five service endpoints, the Stage 4 dashboard's actual Stage 5 download link, and one basic route condition. The archived results recorded:
+The current Kali validation script checks five service endpoints, the Stage 4 dashboard's actual Stage 5 download link, and one basic route condition. The archived results below predate the added dashboard-link check. The archived results recorded:
 
 ```text
 [PASS] CTFd Platform - HTTP 200
@@ -21,6 +21,7 @@ These are historical results from the saved project validation run. Re-run the s
 
 - CTFd's challenge page is reachable over HTTP.
 - Stage 1, Stage 4 and Stage 5 return HTTP 200.
+- The script submits the intended SQL-injection test credentials to the isolated Stage 4 challenge panel, extracts the absolute Stage 5 URL rendered in the dashboard, and checks that URL for HTTP 200. This intentionally exercises the vulnerable CTF route; run the script only against your own isolated lab.
 - Stage 6 accepts a TCP connection on port 2222.
 - Kali has no default IPv4 route in the tested play configuration.
 

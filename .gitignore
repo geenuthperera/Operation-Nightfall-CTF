@@ -221,3 +221,47 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Operation Nightfall private/local artifacts
+.env
+.env.*
+!.env.example
+
+# Secrets and credentials
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials/
+
+# Private challenge build artifacts
+build-private/
+private-artifacts/
+
+# Databases and runtime data
+*.sql
+*.sql.gz
+*.db
+*.sqlite
+*.sqlite3
+*.rdb
+
+# Packet captures and logs
+*.pcap
+*.pcapng
+*.log
+logs/
+
+# Local backups and archives
+*.tar.gz
+*.zip
+Operation-Nightfall-Backup/
+
+# CTFd runtime/deployment data
+CTFd/.data/
+CTFd/.git/
+
+# Local IDE/editor files
+.vscode/
+.idea/

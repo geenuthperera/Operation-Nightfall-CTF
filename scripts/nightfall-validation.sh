@@ -4,7 +4,12 @@
 
 set -u
 
-TARGET="${1:-${NIGHTFALL_TARGET:-192.168.56.106}}"
+TARGET="${1:-${NIGHTFALL_TARGET:-}}"
+
+if [[ -z "$TARGET" ]]; then
+    echo "Usage: $0 <UBUNTU_HOST_ONLY_IP>" >&2
+    exit 2
+fi
 PASS=0
 FAIL=0
 

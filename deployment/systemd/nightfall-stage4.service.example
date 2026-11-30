@@ -11,7 +11,7 @@ WorkingDirectory=/opt/operation-nightfall/challenges/stage4-web
 EnvironmentFile=/etc/operation-nightfall/network.env
 EnvironmentFile=/etc/operation-nightfall/stage4.env
 Environment=PYTHONUNBUFFERED=1
-ExecStart=/usr/bin/python3 /opt/operation-nightfall/challenges/stage4-web/app.py
+ExecStart=/opt/operation-nightfall/.venv/bin/python /opt/operation-nightfall/challenges/stage4-web/app.py
 Restart=on-failure
 RestartSec=5
 

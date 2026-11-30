@@ -1,0 +1,19 @@
+[Unit]
+Description=Operation Nightfall - Stage 4 Flask Web Security Challenge
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ctfuser
+Group=ctfuser
+WorkingDirectory=/opt/operation-nightfall/challenges/stage4-web
+EnvironmentFile=/etc/operation-nightfall/network.env
+EnvironmentFile=/etc/operation-nightfall/stage4.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/operation-nightfall/challenges/stage4-web/app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

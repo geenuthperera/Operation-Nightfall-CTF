@@ -1,0 +1,20 @@
+services:
+  stage6:
+    build:
+      context: ../../challenges/stage6-privesc
+    container_name: nightfall-stage6
+    restart: unless-stopped
+    ports:
+      - "${NIGHTFALL_BIND_HOST:-127.0.0.1}:2222:22"
+    environment:
+      NOVA_PASSWORD_FILE: /run/secrets/nova_password
+      NIGHTFALL_FLAG_FILE: /run/secrets/final_flag
+    secrets:
+      - nova_password
+      - final_flag
+
+secrets:
+  nova_password:
+    file: ../../secrets/nova_password
+  final_flag:
+    file: ../../secrets/final_flag

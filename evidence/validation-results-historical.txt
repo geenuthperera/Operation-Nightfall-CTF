@@ -1,0 +1,12 @@
+Archived integration validation output (target IP redacted):
+
+[PASS] CTFd Platform - HTTP 200
+[PASS] Stage 1 - OSINT - HTTP 200
+[PASS] Stage 4 - Web - HTTP 200
+[PASS] Stage 5 - Forensics - HTTP 200
+[PASS] Stage 6 - SSH - Port 2222 open
+[PASS] No default IPv4 route
+
+RESULTS: 6 passed, 0 failed
+
+Note: Historical project evidence only. Re-run scripts/nightfall-validation.sh against the current lab before relying on these results. The no-default-IPv4-route check is not a comprehensive isolation audit.

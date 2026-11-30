@@ -1,0 +1,17 @@
+[Unit]
+Description=Operation Nightfall - Stage 1 OSINT
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ctfuser
+Group=ctfuser
+WorkingDirectory=/opt/operation-nightfall/challenges/stage1-osint
+EnvironmentFile=/etc/operation-nightfall/network.env
+ExecStart=/usr/bin/python3 -m http.server 8001 --bind ${NIGHTFALL_BIND_HOST} --directory /opt/operation-nightfall/build-private/stage1-osint
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

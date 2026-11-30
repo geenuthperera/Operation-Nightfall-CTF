@@ -1,0 +1,17 @@
+[Unit]
+Description=Operation Nightfall - Stage 5 Forensics Artifacts
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ctfuser
+Group=ctfuser
+WorkingDirectory=/opt/operation-nightfall/build-private/stage5
+EnvironmentFile=/etc/operation-nightfall/network.env
+ExecStart=/usr/bin/python3 -m http.server 8005 --bind ${NIGHTFALL_BIND_HOST} --directory /opt/operation-nightfall/build-private/stage5
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

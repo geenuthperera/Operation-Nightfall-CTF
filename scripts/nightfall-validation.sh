@@ -55,7 +55,7 @@ check_stage4_stage5_link() {
     --data-urlencode "username=' OR '1'='1' -- " \
     --data-urlencode "password=validation" \
     "http://$TARGET:8004/panel" 2>/dev/null || true)"
-  link="$(printf '%s" "$response" | grep -oE 'href="https?://[^"]+"' | head -n 1 | cut -d '"' -f 2)"
+  link="$(printf '%s' "$response" | grep -oE 'href="https?://[^"]+"' | head -n 1 | cut -d '"' -f 2)"
   if [[ -z "$link" ]]; then
     echo "[FAIL] Stage 4 → Stage 5 link - Dashboard did not expose an absolute HTTP(S) link"
     FAIL=$((FAIL + 1))

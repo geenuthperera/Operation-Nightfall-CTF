@@ -120,7 +120,7 @@ This sanitized portfolio copy deliberately does **not** contain all private CTF 
 5. Copy `.env.example` to `.env`, replace the placeholders with local lab values, and load the variables into the shell before running the Stage 4 application. Keep `.env` private.
 6. Generate private stage artifacts with the scripts under `scripts/` and supply team-created image/PCAP assets locally.
 7. Follow the systemd and Stage 6 examples under `deployment/`.
-8. From Kali, run `./scripts/nightfall-validation.sh <UBUNTU_HOST_ONLY_IP>`.
+8. From Kali, run `bash ./scripts/nightfall-validation.sh YOUR_UBUNTU_HOST_ONLY_IP`.
 
 Detailed notes and limitations are in [`docs/deployment.md`](docs/deployment.md). The deliberately vulnerable challenges must only be reachable through the isolated lab network.
 

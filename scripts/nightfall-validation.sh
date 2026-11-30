@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Operation Nightfall — integration connectivity checks from the Kali player VM.
-# Usage: ./scripts/nightfall-validation.sh [UBUNTU_HOST_ONLY_IP]
+# Usage: bash ./scripts/nightfall-validation.sh <UBUNTU_HOST_ONLY_IP>
 
 set -u
 

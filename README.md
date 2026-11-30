@@ -75,7 +75,7 @@ The project was completed by a four-member group. Individual challenge implement
 
 ## Validation evidence
 
-The archived Kali validation run recorded **6 checks passed and 0 failed**:
+The archived Kali validation run recorded **6 checks passed and 0 failed**. The current validation script includes an additional Stage 4-to-Stage 5 dashboard-link check, so rerunning it performs 7 checks:
 
 1. CTFd HTTP endpoint responded successfully.
 2. Stage 1 HTTP endpoint responded successfully.

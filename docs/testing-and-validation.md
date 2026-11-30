@@ -2,7 +2,7 @@
 
 ## Archived integration validation
 
-The supplied Kali validation script checks five service endpoints and one basic route condition. The archived results recorded:
+The supplied Kali validation script checks five service endpoints, the Stage 4 dashboard's actual Stage 5 download link, and one basic route condition. The archived results recorded:
 
 ```text
 [PASS] CTFd Platform - HTTP 200

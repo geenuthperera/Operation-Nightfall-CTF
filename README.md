@@ -9,7 +9,7 @@ Operation Nightfall is a university group project built as a chained CTF Play Bo
 ## Project at a glance
 
 - **6 chained stages** with prerequisite-based progression
-- **10 cybersecurity domains** across foundational, offensive, defensive, and supporting topics
+- **Six challenge areas:** OSINT, steganography, layered encoding, web security, digital forensics, and Linux privilege escalation
 - **CTFd** for challenge delivery, flag submission, prerequisites, and scoreboard
 - **Ubuntu Server + Kali Linux** virtual machines on a VirtualBox host-only lab network
 - **Docker / Docker Compose**, Python, Flask, SQLite, OpenSSH, systemd, and common security tools

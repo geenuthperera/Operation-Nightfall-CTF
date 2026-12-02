@@ -253,6 +253,13 @@ private-artifacts/
 *.log
 logs/
 
+# Local backups and editor leftovers
+*.bak
+*.bak.*
+*.backup
+*.backup-*
+*~
+
 # Local backups and archives
 *.tar.gz
 *.zip

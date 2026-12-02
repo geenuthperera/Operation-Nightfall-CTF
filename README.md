@@ -39,7 +39,7 @@ flowchart LR
     U --> S5[Stage 5<br/>Artifacts :8005]
     U --> S6[Stage 6<br/>SSH container :2222]
     S1 -. image artifact .-> S2[Stage 2<br/>Steganography]
-    C -. encoded artifact .-> S3[Stage 3<br/>Cryptography]
+    C -. encoded artifact .-> S3[Stage 3<br/>Layered encoding]
 ```
 
 Stages 2 and 3 are artifact-based steps rather than separate network listeners. The final working environment uses systemd-managed services for Stages 1, 4, and 5, and a Docker container for Stage 6. CTFd is run as a separate Docker-based platform stack.
@@ -81,8 +81,9 @@ The archived Kali validation run recorded **6 checks passed and 0 failed**. The 
 2. Stage 1 HTTP endpoint responded successfully.
 3. Stage 4 HTTP endpoint responded successfully.
 4. Stage 5 artifact endpoint responded successfully.
-5. Stage 6 SSH port was reachable.
-6. Kali had no default IPv4 route in the tested play configuration.
+5. The Stage 4 dashboard exposed its Stage 5 download URL, and the validation script received HTTP 200 from that URL.
+6. Stage 6 SSH port was reachable.
+7. Kali had no default IPv4 route in the tested play configuration.
 
 The script is in [`scripts/nightfall-validation.sh`](scripts/nightfall-validation.sh). Run it again against your own host-only IP before relying on those results. The route check is a basic indicator only; it is not a comprehensive network-isolation audit or a challenge-solvability test.
 

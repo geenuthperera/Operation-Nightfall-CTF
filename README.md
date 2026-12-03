@@ -2,7 +2,7 @@
 
 **A story-driven, six-stage Capture-the-Flag (CTF) cybersecurity lab**
 
-Operation Nightfall is a university group project built as a chained CTF Play Box. Players follow a fictional investigation through six challenges, using information gathering, steganography, layered encoding, web exploitation, digital forensics, and Linux privilege escalation.
+Operation Nightfall is a university group project built as a chained CTF Play Box. Players follow a fictional investigation through six challenges covering OSINT/reconnaissance, steganography, cryptography (implemented through layered Base64 and ROT13 encoding), web security, digital forensics, and Linux/system security with privilege escalation. Supporting domains include networking, reverse engineering, programming/scripting, and related security concepts.
 
 > **Portfolio release notice:** This repository is a sanitized public-facing version of the project. Live flags, passwords, credential-bearing packet captures, CTFd database/export files, runtime logs, and private challenge artifacts are intentionally excluded. The project is designed for an isolated lab; it is not a public internet service.
 

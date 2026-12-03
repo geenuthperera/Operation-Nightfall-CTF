@@ -11,7 +11,7 @@ Operation Nightfall is a university group project built as a chained CTF Play Bo
 - **6 chained stages** with prerequisite-based progression
 - **10 cybersecurity domains** across foundational, offensive, defensive, and supporting areas: OSINT, steganography, cryptography, web security, digital forensics, networking, reverse engineering, Linux/system security, programming/scripting, and miscellaneous skills
 - **CTFd** for challenge delivery, flag submission, prerequisites, and scoreboard
-- **Ubuntu Server + Kali Linux** virtual machines on a VirtualBox host-only lab network
+- **Ubuntu Server 25.04** (CTF host) and **Kali Linux** (player/testing VM) running in Oracle VirtualBox on a host-only lab network
 - **Docker / Docker Compose**, Python, Flask, SQLite, OpenSSH, systemd, and common security tools
 - **Integration validation script** to check platform and service availability from the player VM
 
@@ -32,7 +32,9 @@ The completed playtest documented by the project report reached **700 points acr
 
 ![Operation Nightfall Architecture](assets/operation-nightfall-architecture.png)
 
-Stages 2 and 3 are artifact-based steps rather than separate network listeners. The final working environment uses systemd-managed services for Stages 1, 4, and 5, and a Docker container for Stage 6. CTFd is run as a separate Docker-based platform stack.
+**Host environment:** Oracle VirtualBox with Ubuntu Server 25.04 as the CTF host and Kali Linux as the player/testing VM. Kali reaches the lab over the isolated host-only network; the Ubuntu NAT adapter is used for setup and management only.
+
+**Deployment distinction:** Stages 2 and 3 are artifact-based steps rather than separate network listeners. CTFd runs as a Docker-based platform stack, and Stage 6 runs in a Docker container. Stages 1, 4, and 5 are systemd-managed host services, not Docker containers.
 
 See [`docs/architecture.md`](docs/architecture.md) for the service map and [`docs/deployment.md`](docs/deployment.md) for setup notes.
 
@@ -104,7 +106,7 @@ See [`docs/testing-and-validation.md`](docs/testing-and-validation.md) for scope
 
 This sanitized portfolio copy deliberately does **not** contain all private CTF artifacts, so it is not a one-command restoration of the original live box.
 
-1. Use two virtual machines: Ubuntu Server as the CTF host and Kali Linux as the player.
+1. Use two virtual machines in Oracle VirtualBox: Ubuntu Server 25.04 as the CTF host and Kali Linux as the player.
 2. Configure a VirtualBox host-only network and identify the Ubuntu host-only IP.
 3. Deploy CTFd from its official upstream project: <https://github.com/CTFd/CTFd>. Do not copy the original project database or `.data` directory into this repository.
 4. Install the Stage 4 dependency with `python3 -m pip install -r requirements-stage4.txt` in a virtual environment.

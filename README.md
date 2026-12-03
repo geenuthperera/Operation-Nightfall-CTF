@@ -30,17 +30,7 @@ The completed playtest documented by the project report reached **700 points acr
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    K[Kali Linux<br/>Player VM] -->|Host-only network| U[Ubuntu Server<br/>CTF Host VM]
-    U --> C[CTFd platform<br/>Docker stack :8000]
-    U --> S1[Stage 1<br/>HTTP :8001]
-    U --> S4[Stage 4<br/>Flask :8004]
-    U --> S5[Stage 5<br/>Artifacts :8005]
-    U --> S6[Stage 6<br/>SSH container :2222]
-    S1 -. image artifact .-> S2[Stage 2<br/>Steganography]
-    C -. encoded artifact .-> S3[Stage 3<br/>Cryptography]
-```
+![Operation Nightfall Architecture](assets/operation-nightfall-architecture.png)
 
 Stages 2 and 3 are artifact-based steps rather than separate network listeners. The final working environment uses systemd-managed services for Stages 1, 4, and 5, and a Docker container for Stage 6. CTFd is run as a separate Docker-based platform stack.
 

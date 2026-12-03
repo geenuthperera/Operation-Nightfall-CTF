@@ -16,7 +16,7 @@ The player reaches the host through a dedicated VirtualBox host-only network. Us
 | CTFd | Docker stack | 8000 | Challenges, submissions, prerequisites, scoreboard |
 | Stage 1 | systemd + Python HTTP server | 8001 | OSINT profile page and image artifact |
 | Stage 2 | File artifact linked from Stage 1 | — | Steganography payload |
-| Stage 3 | CTFd text/file artifact | — | Layered Base64 / ROT13 message |
+| Stage 3 | CTFd text/file artifact | — | Cryptography challenge using layered Base64 / ROT13 encoding |
 | Stage 4 | systemd + Flask | 8004 | Intentionally vulnerable web portal |
 | Stage 5 | systemd + Python HTTP server | 8005 | Access log and packet capture artifacts |
 | Stage 6 | Docker container + OpenSSH | 2222 | Linux privilege-escalation capstone |

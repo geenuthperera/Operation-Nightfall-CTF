@@ -9,7 +9,7 @@ Operation Nightfall is a university group project built as a chained CTF Play Bo
 ## Project at a glance
 
 - **6 chained stages** with prerequisite-based progression
-- **Six challenge areas:** OSINT, steganography, layered encoding, web security, digital forensics, and Linux privilege escalation
+- **10 cybersecurity domains** across foundational, offensive, defensive, and supporting areas: OSINT, steganography, cryptography, web security, digital forensics, networking, reverse engineering, Linux/system security, programming/scripting, and miscellaneous skills
 - **CTFd** for challenge delivery, flag submission, prerequisites, and scoreboard
 - **Ubuntu Server + Kali Linux** virtual machines on a VirtualBox host-only lab network
 - **Docker / Docker Compose**, Python, Flask, SQLite, OpenSSH, systemd, and common security tools
@@ -21,10 +21,10 @@ Operation Nightfall is a university group project built as a chained CTF Play Bo
 |---|---|---|---:|---:|
 | S1 | The Careless Operative | OSINT / reconnaissance | Easy | 50 |
 | S2 | Hidden in the Portrait | Steganography | Easy+ | 75 |
-| S3 | The Intercepted Transmission | Layered encoding / scripting | Moderate | 100 |
+| S3 | The Intercepted Transmission | Cryptography (layered encoding) | Moderate | 100 |
 | S4 | Breach the Control Panel | Web security / SQL injection | Moderate | 125 |
 | S5 | Trace the Operation | Digital forensics / network analysis | Moderate–Hard | 150 |
-| S6 | Shutdown NIGHTFALL | Linux privilege escalation / reversing | Hard capstone | 200 |
+| S6 | Shutdown NIGHTFALL | Linux/system security / privilege escalation | Hard capstone | 200 |
 
 The completed playtest documented by the project report reached **700 points across six successful stage submissions**.
 
@@ -39,7 +39,7 @@ flowchart LR
     U --> S5[Stage 5<br/>Artifacts :8005]
     U --> S6[Stage 6<br/>SSH container :2222]
     S1 -. image artifact .-> S2[Stage 2<br/>Steganography]
-    C -. encoded artifact .-> S3[Stage 3<br/>Layered encoding]
+    C -. encoded artifact .-> S3[Stage 3<br/>Cryptography]
 ```
 
 Stages 2 and 3 are artifact-based steps rather than separate network listeners. The final working environment uses systemd-managed services for Stages 1, 4, and 5, and a Docker container for Stage 6. CTFd is run as a separate Docker-based platform stack.
@@ -56,7 +56,7 @@ See [`docs/architecture.md`](docs/architecture.md) for the service map and [`doc
 | Web challenge | Python, Flask, SQLite |
 | Challenge services | Python HTTP server, OpenSSH, systemd |
 | OSINT / steganography | Browser source inspection, `exiftool`, `steghide` |
-| Encoding / scripting | Base64, ROT13, Python |
+| Cryptography / scripting | Base64, ROT13, CyberChef, Python |
 | Web testing | Browser developer tools, Burp Suite / command-line inspection |
 | Forensics | `grep`, `awk`, Wireshark, `tshark` |
 | Linux challenge | `ssh`, `sudo`, `find`, GCC, SUID analysis |
